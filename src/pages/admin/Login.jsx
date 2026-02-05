@@ -8,51 +8,40 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
 
-  const handleLogin = async () => {
-    if (!email || !password) {
-      alert("Email dan password wajib diisi");
-      return;
-    }
-
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
-      navigate("/admin");
-    } catch (err) {
-      alert("Login gagal");
-      console.error(err);
-    }
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    await signInWithEmailAndPassword(auth, email, password);
+    navigate("/admin/dashboard");
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="bg-white p-8 rounded-xl shadow-md w-full max-w-sm">
-        <h2 className="text-2xl font-bold mb-6 text-center">
-          Admin Login
-        </h2>
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white p-6 rounded shadow w-80 space-y-4"
+      >
+        <h1 className="text-xl font-bold text-center">Admin Login</h1>
 
         <input
           type="email"
           placeholder="Email"
-          value={email}
+          className="w-full border px-3 py-2 rounded"
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full mb-4 p-3 border rounded-lg focus:outline-none focus:ring"
+          required
         />
 
         <input
           type="password"
           placeholder="Password"
-          value={password}
+          className="w-full border px-3 py-2 rounded"
           onChange={(e) => setPassword(e.target.value)}
-          className="w-full mb-6 p-3 border rounded-lg focus:outline-none focus:ring"
+          required
         />
 
-        <button
-          onClick={handleLogin}
-          className="w-full bg-black text-white py-3 rounded-lg hover:bg-gray-800"
-        >
+        <button className="w-full bg-red-700 text-white py-2 rounded">
           Login
         </button>
-      </div>
+      </form>
     </div>
   );
 }
