@@ -4,22 +4,52 @@ import NewsGrid from "../components/NewsGrid";
 import TrendingSidebar from "../components/TrendingSidebar";
 import Footer from "../components/Footer";
 
+import LatestNewsSection from "../components/LatestNewsSection";
+import CategoryStrip from "../components/CategoryStrip";
+import VideoSection from "../components/VideoSection";
+import FocusSection from "../components/FocusSection";
+import PopularSection from "../components/PopularSection";
+import BreakingNewsBar from "../components/BreakingNewsBar";
+
 export default function Home() {
   return (
     <>
+      {/* ================= HEADER ================= */}
       <Header />
-
+      <BreakingNewsBar />
+      {/* ================= MAIN CONTENT ================= */}
       <main className="bg-gray-50 pb-12">
+        {/* ===== HERO / TOP STORY ===== */}
         <HeroNews />
 
+        {/* ===== GRID UTAMA (BERITA + TRENDING) ===== */}
         <section className="max-w-7xl mx-auto px-4 mt-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2">
             <NewsGrid />
           </div>
+
           <TrendingSidebar />
         </section>
+
+        {/* ===== SECTION TAMBAHAN (MENIRU ASTRO AWANI) ===== */}
+
+        {/* Berita Terkini (timeline) */}
+        <LatestNewsSection />
+
+        {/* Strip Kategori Horizontal */}
+        <CategoryStrip />
+
+        {/* Video / Multimedia */}
+        <VideoSection />
+
+        {/* Fokus / Highlight Topic */}
+        <FocusSection />
+
+        {/* Paling Dibaca */}
+        <PopularSection />
       </main>
 
+      {/* ================= FOOTER ================= */}
       <Footer />
     </>
   );

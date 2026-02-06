@@ -9,13 +9,14 @@ import AdminDashboard from "../pages/admin/Dashboard";
 import ProtectedRoute from "./ProtectedRoutes";
 import NewsList from "../pages/admin/NewsList";
 import NewsForm from "../pages/admin/NewsForm";
+import CategoryPage from "../pages/CategoryPage";
 export default function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
         {/* ===== PUBLIC ===== */}
         <Route path="/" element={<Home />} />
-
+        <Route path="/category/:slug" element={<CategoryPage />} />
         <Route path="/news/:slug" element={<NewsDetail />} />
         {/* ===== ADMIN LOGIN (PUBLIC) ===== */}
         <Route path="/admin/login" element={<AdminLogin />} />
