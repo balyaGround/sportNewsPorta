@@ -7,11 +7,11 @@ const initialMatches = [
     id: 1,
     league: "AFF Championship 2026",
     status: "LIVE",
-    minute: 54,
+    minute: 80,
     home: {
       name: "Indonesia",
       logo: "https://flagcdn.com/w80/id.png",
-      score: 1,
+      score: 5,
     },
     away: {
       name: "Thailand",
@@ -22,49 +22,49 @@ const initialMatches = [
   {
     id: 2,
     league: "Premier League",
+    status: "FT",
+    minute: 90,
+    home: {
+      name: "Man United",
+      logo: "https://static.cdnlogo.com/logos/m/25/manchester-united.svg",
+      score: 4,
+    },
+    away: {
+      name: "Arsenal",
+      logo: "https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg",
+      score: 2,
+    },
+  },
+  {
+    id: 3,
+    league: "Premier League",
     status: "HT",
     minute: 45,
     home: {
       name: "Liverpool",
       logo: "https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg",
-      score: 2,
+      score: 0,
     },
     away: {
       name: "Chelsea",
       logo: "https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg",
-      score: 1,
+      score: 2,
     },
   },
   {
-    id: 3,
+    id: 4,
     league: "La Liga",
     status: "LIVE",
     minute: 72,
     home: {
       name: "Barcelona",
       logo: "https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg",
-      score: 3,
+      score: 2,
     },
     away: {
       name: "Real Madrid",
       logo: "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg",
-      score: 2,
-    },
-  },
-  {
-    id: 4,
-    league: "Serie A",
-    status: "FT",
-    minute: 90,
-    home: {
-      name: "Juve",
-      logo: "https://upload.wikimedia.org/wikipedia/commons/1/15/Juventus_FC_2017_logo.svg",
-      score: 1,
-    },
-    away: {
-      name: "Inter",
-      logo: "https://upload.wikimedia.org/wikipedia/en/0/05/FC_Internazionale_Milano_2021.svg",
-      score: 1,
+      score: 6,
     },
   },
 ];
@@ -156,13 +156,19 @@ function MatchCard({ match }) {
 /* ================= TEAM ================= */
 function TeamBlock({ team }) {
   return (
-    <div className="flex flex-col items-center gap-2 w-1/3">
-      <img
-        src={team.logo}
-        alt={team.name}
-        className="w-10 h-10 object-contain"
-      />
-      <span className="text-xs font-semibold text-center">{team.name}</span>
+    <div className="flex flex-col items-center gap-2 w-1/3 min-w-0">
+      <div className="w-10 h-10 flex items-center justify-center">
+        <img
+          src={team.logo}
+          alt={team.name}
+          className="max-w-full max-h-full scale-125 object-contain"
+          loading="lazy"
+        />
+      </div>
+
+      <span className="text-xs font-semibold text-center truncate w-full">
+        {team.name}
+      </span>
     </div>
   );
 }
