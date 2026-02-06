@@ -3,6 +3,7 @@ import HeroNews from "../components/HeroNews";
 import NewsGrid from "../components/NewsGrid";
 import TrendingSidebar from "../components/TrendingSidebar";
 import Footer from "../components/Footer";
+import ReelsSection from "../components/ReelsSection";
 
 import LatestNewsSection from "../components/LatestNewsSection";
 import CategoryStrip from "../components/CategoryStrip";
@@ -41,7 +42,7 @@ export default function Home() {
 
         {/* Video / Multimedia */}
         <VideoSection />
-
+        <ReelsSection />
         {/* Fokus / Highlight Topic */}
         <FocusSection />
 

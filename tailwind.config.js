@@ -6,6 +6,7 @@ module.exports = {
         fadeUp: "fadeUp 0.6s ease-out both",
         fadeIn: "fadeIn 0.5s ease-out both",
         marquee: "marquee 25s linear infinite",
+        slideIn: "slideIn 0.3s ease-out",
       },
       keyframes: {
         fadeUp: {
@@ -19,6 +20,10 @@ module.exports = {
         marquee: {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
+        },
+        slideIn: {
+          "0%": { transform: "translateX(100%)" },
+          "100%": { transform: "translateX(0)" },
         },
       },
     },
