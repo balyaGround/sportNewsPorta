@@ -14,12 +14,15 @@ import BreakingNewsBar from "../components/BreakingNewsBar";
 import LiveScoreCarousel from "../components/LiveScoreCarousel";
 import EditorsPickSection from "../components/EditorsPickSection";
 import NewsletterCTA from "../components/NewsletterCTA";
+import DummyAds from "../components/DummyAds";
 export default function Home() {
   return (
     <>
       {/* ================= HEADER ================= */}
       <Header />
       <BreakingNewsBar />
+      <DummyAds height={280} />
+
       {/* ================= MAIN CONTENT ================= */}
       <main className="bg-gray-50 pb-12">
         {/* ===== HERO / TOP STORY ===== */}

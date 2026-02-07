@@ -5,7 +5,7 @@ import { db } from "../services/firebase";
 import { incrementViews } from "../services/news.service";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-
+import DummyAds from "../components/DummyAds";
 import Header from "../components/Header";
 import TrendingSidebar from "../components/TrendingSidebar";
 import Footer from "../components/Footer";
@@ -100,7 +100,7 @@ export default function NewsDetail() {
             <h1 className="text-3xl md:text-4xl font-extrabold mb-4">
               {news.title}
             </h1>
-
+            <DummyAds height={250} />
             {/* Meta */}
             <div className="flex flex-wrap gap-4 text-xs text-gray-500 mb-6">
               <span>✍️ {news.author || "Redaksi SportNewsPorta"}</span>
